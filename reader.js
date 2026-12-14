@@ -6,6 +6,10 @@ const { links } = await connectLinks('reader');
 
 createServer(async (req, res) => {
   res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+  if (req.method === 'GET' && req.url.split('?')[0] === '/health') {
+    res.writeHead(200);
+    return res.end('OK');
+  }
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     res.writeHead(405, { Allow: 'GET, HEAD' });
     return res.end('Use GET or HEAD to open a link.');
