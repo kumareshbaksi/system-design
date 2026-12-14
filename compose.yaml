@@ -1,0 +1,19 @@
+name: local-url-shortener
+services:
+  mongodb:
+    image: mongo:7
+    ports:
+      - "127.0.0.1:27018:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: localAdmin
+      MONGO_INITDB_ROOT_PASSWORD: local-demo-admin
+    volumes:
+      - mongo-data:/data/db
+      - ./mongo-init.js:/docker-entrypoint-initdb.d/01-users.js:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "mongodb://reader:local-reader@127.0.0.1:27017/shortener", "--eval", "db.runCommand({ping: 1}).ok || quit(1)"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+volumes:
+  mongo-data:
